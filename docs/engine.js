@@ -68,7 +68,15 @@ function parsePrompt(text){
  const msize=t.match(/(?:размер|өлшемі?|size)\s*[:=-]?\s*(\d{2}|xs|s|m|l|xl|xxl)(?=\s|$|[,.!])/i);
  return {city:city.length===1?city[0]:'',category:category.length===1?category[0]:'',season:season.length===1?season[0]:'',budget:money?Number(money[1].replace(/\s/g,'')):'',days:elapsed?Number(elapsed[1]):/(?:завтра|ертең|tomorrow)/.test(t)?1:/(?:сегодня|бүгін|today)/.test(t)?0:'',size:msize?msize[1].toUpperCase():''};
 }
-const API={CONFIG,SCENARIOS,CATALOG,decide,parsePrompt,requiredSize};
+const kaspiTerms={boots:'зимние ботинки',jacket:'дождевик',fan:'вентилятор',backpack:'школьный рюкзак'};
+function kaspiSearch(request){
+ const category=request.category;
+ if(!Object.hasOwn(kaspiTerms,category))return null;
+ const size=String(request.size??'').trim().toUpperCase();
+ const accepted=category==='boots'?/^(?:2[0-9]|[34][0-9]|5[0-2])$/.test(size):category==='jacket'?/^(?:XXS|XS|S|M|L|XL|XXL|XXXL|3XL|4XL|5XL)$/.test(size):false;
+ return 'https://kaspi.kz/shop/search/?text='+encodeURIComponent(kaspiTerms[category]+(accepted?' '+size:''));
+}
+const API={CONFIG,SCENARIOS,CATALOG,decide,parsePrompt,requiredSize,kaspiSearch};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;
 else window.SeasonMatch=API;
 
