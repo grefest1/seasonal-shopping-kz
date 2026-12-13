@@ -1,4 +1,5 @@
 'use strict';
+(() => {
 const CONFIG={
  cities:{astana:'Астана',almaty:'Алматы',shymkent:'Шымкент',karaganda:'Караганда'},
  seasons:{winter:'Зима',spring:'Весна',summer:'Лето',autumn:'Осень'},
@@ -70,3 +71,5 @@ function parsePrompt(text){
 const API={CONFIG,SCENARIOS,CATALOG,decide,parsePrompt,requiredSize};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;
 else window.SeasonMatch=API;
+
+})();
