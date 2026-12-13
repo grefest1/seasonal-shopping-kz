@@ -98,3 +98,12 @@ test('wardrobe excludes owned pieces, keeps independent outfits and uses control
  assert.equal(l.origin,'https://kaspi.kz');assert.equal(l.searchParams.get('text'),'гамаши на ботинки от снега');
  assert.equal(itemSearch('winter','men','not-a-garment'),null);
 });
+
+test('tomorrow uses Astana local midnight and rules use actual daily data',()=>{
+ const {tomorrowISO,dayFor,outfitGroup}=require('./docs/tomorrow.js');
+ assert.equal(tomorrowISO(new Date('2026-12-31T21:00:00Z')),'2027-01-02');
+ const result=dayFor({time:['2026-12-14'],temperature_2m_min:[-12],temperature_2m_max:[-4],precipitation_sum:[2],wind_gusts_10m_max:[46]},'2026-12-14');
+ assert.equal(result.gust,46);assert.equal(outfitGroup(result),'winter');
+ assert.equal(outfitGroup({date:'2027-07-17',min:18,max:29}),'summer');
+ assert.equal(dayFor({time:['2026-12-14'],temperature_2m_min:[8],temperature_2m_max:[4]},'2026-12-14'),null);
+});

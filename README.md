@@ -10,6 +10,10 @@ A Kazakh-language browser demo with Kazakh, Russian, and mixed-language query re
 
 Open `docs/index.html` in a browser. Select a scenario, edit the request, and compare calculation by lowest price with the constraint-aware assistant. A season is required context and shows an illustrative category; it does not assert live product popularity or change the eligible products within a selected category. For the Astana scenario, enter size 39 and compare the choices. Try 42 for a deliberate no-match example. Once the request is complete, use **Kaspi дүкенінен іздеу** to open Kaspi search. Check your city, current price, availability, and delivery directly in Kaspi. The demo does not pass account details, budget, or delivery constraints and never reads back search results.
 
+## What to wear tomorrow
+
+The home page names Astana and shows an illustrated globe with its station marker. The tomorrow panel uses the next calendar day in Astana, current daily low/high, and optional wind and precipitation data from the same [Open-Meteo forecast](https://open-meteo.com/en/docs). It uses explicit clothing rules and browser-local wardrobe checkmarks to distinguish owned garments from suggestions. No forecast, temperatures, or ownership are inferred when a required value is missing.
+
 ## Astana-only form and wardrobe checklist
 
 The shopping interface has no city input. The four presets use Astana, with a prominent clothing-section choice (women, men, unisex or any). Each illustrated outfit lets the visitor mark the items already in their wardrobe. Once an item is marked, the missing items appear with category-specific Kaspi search links. Checks are saved on that browser only, separately by season and clothing section, and can be cleared. No user account or server storage is used.
