@@ -81,3 +81,20 @@ test('four outfit seasons have two looks and controlled Pinterest links',()=>{
  for(const [k,v] of Object.entries(LOOKS)){assert.equal(v.women.length,3);assert.equal(v.men.length,3);assert.equal(new URL(pinterest(k,'women')).hostname,'www.pinterest.com');}
  assert.equal(pinterest('unknown','women'),null);
 });
+
+test('the four public presets fix the city to Astana',()=>{
+ const {ASTANA_CASES,decide}=require('./docs/engine.js');
+ assert.equal(ASTANA_CASES.length,4);
+ assert.ok(ASTANA_CASES.every(v=>v.request.city==='astana'&&!v.prompt.includes('Астана')));
+ assert.equal(decide({...ASTANA_CASES[2].request,budget:15000}).matches[0].sku,'FN-01');
+ assert.equal(decide(ASTANA_CASES[3].request).matches[0].sku,'BP-01');
+});
+test('wardrobe excludes owned pieces, keeps independent outfits and uses controlled links',()=>{
+ const {items,missing,itemSearch}=require('./docs/wardrobe.js');
+ assert.deepEqual(missing('autumn','women',['leggings','knit','shoes','shell']),[]);
+ assert.deepEqual(missing('autumn','women',['leggings','knit','shoes']).map(x=>x[0]),['shell']);
+ assert.equal(items('winter','men').length,5);
+ const l=new URL(itemSearch('winter','men','gaiters'));
+ assert.equal(l.origin,'https://kaspi.kz');assert.equal(l.searchParams.get('text'),'гамаши на ботинки от снега');
+ assert.equal(itemSearch('winter','men','not-a-garment'),null);
+});

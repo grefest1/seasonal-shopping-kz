@@ -16,14 +16,14 @@ const CATALOG=[
  ['BT-02','«Дала» қысқы етігі','boots',26500,['36','37','38'],{astana:3,karaganda:2},'Жылы астар, биік қоныш'],
  ['BT-03','«Жел» жаяу серуенге арналған етігі','boots',49000,['39','40','41','42'],{astana:1,almaty:2},'Жылы астар'],
  ['JK-01','«Бұлт» жаңбырлығы','jacket',14000,['S','M','L'],{almaty:2,astana:4},'Желімделген тігістер, күлпара'],
- ['JK-02','«Жаңбырлы күн» жамылғысы','jacket',9500,['M','L','XL'],{almaty:4,shymkent:2},'Кең пішім, жеңіл мата'],
- ['JK-03','«Тамшы» күртесі','jacket',23000,['S','M','L'],{almaty:1,karaganda:3},'Күлпара, сыдырмалы қалталар'],
- ['FN-01','«Самал» үстел желдеткіші','fan',12500,[],{shymkent:1,almaty:3},'Үстелге қоятын шағын үлгі'],
+ ['JK-02','«Жаңбырлы күн» жамылғысы','jacket',9500,['M','L','XL'],{almaty:4,shymkent:2,astana:3},'Кең пішім, жеңіл мата'],
+ ['JK-03','«Тамшы» күртесі','jacket',23000,['S','M','L'],{almaty:1,karaganda:3,astana:2},'Күлпара, сыдырмалы қалталар'],
+ ['FN-01','«Самал» үстел желдеткіші','fan',12500,[],{shymkent:1,almaty:3,astana:1},'Үстелге қоятын шағын үлгі'],
  ['FN-02','«Ағын» еден желдеткіші','fan',21500,[],{shymkent:2,astana:3},'Биіктігі реттеледі'],
- ['FN-03','«Шағын» USB желдеткіші','fan',6500,[],{shymkent:3,karaganda:2},'Жұмыс үстеліне арналған әлсіз ауа ағыны'],
+ ['FN-03','«Шағын» USB желдеткіші','fan',6500,[],{shymkent:3,karaganda:2,astana:4},'Жұмыс үстеліне арналған әлсіз ауа ағыны'],
  ['BP-01','«Алғашқы қоңырау» арқасөмкесі','backpack',15900,[],{karaganda:2,astana:2},'18 л, дәптерге арналған бөлім'],
- ['BP-02','«Бағыт» арқасөмкесі','backpack',12500,[],{karaganda:5,almaty:2},'16 л, бүйір қалтасы бар'],
- ['BP-03','«Кампус» арқасөмкесі','backpack',19900,[],{karaganda:1,shymkent:3},'23 л, ноутбукке арналған бөлім']
+ ['BP-02','«Бағыт» арқасөмкесі','backpack',12500,[],{karaganda:5,almaty:2,astana:5},'16 л, бүйір қалтасы бар'],
+ ['BP-03','«Кампус» арқасөмкесі','backpack',19900,[],{karaganda:1,shymkent:3,astana:1},'23 л, ноутбукке арналған бөлім']
 ].map(([sku,name,category,price,sizes,delivery,detail])=>({sku,name,category,price,sizes,delivery,detail}));
 const question={
  city:'Тауар қай қалаға керек?',
@@ -89,7 +89,8 @@ function kaspiSearch(request){
  const accepted=category==='boots'?/^(?:2[0-9]|[34][0-9]|5[0-2])$/.test(size):category==='jacket'?/^(?:XXS|XS|S|M|L|XL|XXL|XXXL|3XL|4XL|5XL)$/.test(size):false;
  return 'https://kaspi.kz/shop/search/?text='+encodeURIComponent([kaspiTerms[category],...(apparel(category)&&Object.hasOwn(CUTS,request.cut)?[cutTerms[category][request.cut]]:[]),...(accepted?[size]:[]),...activeFilters(request).map(([, ,term])=>term)].join(' '));
 }
-const API={CONFIG,SCENARIOS,CATALOG,decide,parsePrompt,requiredSize,kaspiSearch,FILTERS,CUTS,apparel,cutLabel};
+const ASTANA_CASES=[["winter","Астанадағы аяз","Қысқы аяқ киім · өлшем таңдауға әсер етеді","Қысқы етік 35 000 ₸-ге дейін, 2 күнде керек","boots",35000,2,""],["spring","Астанадағы көктемгі жаңбыр","Жаңбырлық · жеткізу мерзімі маңызды","Өлшемі M жаңбырлық, 20 000 ₸-ге дейін","jacket",20000,"","M"],["summer","Астанадағы ыстық күн","Желдеткіш · бюджет маңызды","Жазға желдеткіш, ертең керек, бюджет әлі белгісіз","fan","",1,""],["autumn","Астанада мектепке дайындық","Арқасөмке · баға мен мерзімді салыстырыңыз","Күзге арқасөмке, 18 000 ₸-ге дейін, 3 күнде","backpack",18000,3,""]].map(([id,title,detail,prompt,category,budget,days,size],i)=>({id,title,detail,prompt,season:id,icon:SCENARIOS[i].icon,request:{city:'astana',season:id,category,budget,days,size}}));
+const API={ASTANA_CASES,CONFIG,SCENARIOS,CATALOG,decide,parsePrompt,requiredSize,kaspiSearch,FILTERS,CUTS,apparel,cutLabel};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;
 else window.SeasonMatch=API;
 
