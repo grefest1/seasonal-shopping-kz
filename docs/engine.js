@@ -46,6 +46,7 @@ function decide(input){
  });
  const naive=CATALOG.filter(p=>p.category===r.category).sort((a,b)=>a.price-b.price||a.sku.localeCompare(b.sku))[0]||null;
  const explain=p=>[
+  ...activeFilters(r).filter(([key])=>!(FEATURES[p.sku]||[]).includes(key)).map(([,label])=>'таңдалған сипаттама жоқ: '+label),
   ...(validNum(r.budget,1,10000000)&&p.price>Number(r.budget)?['бағасы бюджеттен жоғары']:[]),
   ...(r.city&&p.delivery[r.city]===undefined?['үлгіде бұл қалаға жеткізу қарастырылмаған']:[]),
   ...(validNum(r.days,0,365)&&p.delivery[r.city]!==undefined&&p.delivery[r.city]>Number(r.days)?['белгіленген мерзімге үлгермейді']:[]),
@@ -53,7 +54,7 @@ function decide(input){
  ];
  if(missing.length)return {type:'ask',field:missing[0],question:question[missing[0]],missing,naive,naiveIssues:naive?explain(naive):[]};
  const candidates=CATALOG.filter(p=>p.category===r.category);
- const matches=candidates.filter(p=>!explain(p).length).sort((a,b)=>a.price-b.price||a.delivery[r.city]-b.delivery[r.city]);
+ const matches=candidates.filter(p=>!explain(p).length).sort((a,b)=>r.sort==='fast'?(a.delivery[r.city]-b.delivery[r.city]||a.price-b.price):(a.price-b.price||a.delivery[r.city]-b.delivery[r.city]));
  const rejected=candidates.filter(p=>explain(p).length).map(p=>({sku:p.sku,name:p.name,reasons:explain(p)}));
  return {type:matches.length?'recommend':'none',matches,rejected,naive,naiveIssues:naive?explain(naive):[],city:r.city};
 }
@@ -68,15 +69,21 @@ function parsePrompt(text){
  const msize=t.match(/(?:размер|өлшемі?|size)\s*[:=-]?\s*(\d{2}|xs|s|m|l|xl|xxl)(?=\s|$|[,.!])/i);
  return {city:city.length===1?city[0]:'',category:category.length===1?category[0]:'',season:season.length===1?season[0]:'',budget:money?Number(money[1].replace(/\s/g,'')):'',days:elapsed?Number(elapsed[1]):/(?:завтра|ертең|tomorrow)/.test(t)?1:/(?:сегодня|бүгін|today)/.test(t)?0:'',size:msize?msize[1].toUpperCase():''};
 }
+const FILTERS={"boots":[["warm","Жылы астар","утепленные"],["grip","Тайғанамайтын табан","нескользящие"],["tall","Биік қоныш","высокие"]],"jacket":[["sealed","Су өткізбейтін тігіс","с проклеенными швами"],["hood","Күлпара","с капюшоном"],["light","Жеңіл мата","легкий"]],"fan":[["desk","Үстелге қоятын","настольный"],["floor","Еденге қоятын","напольный"],["usb","USB арқылы қуаттанады","USB"]],"backpack":[["school","Дәптерге арналған бөлім","для школы"],["laptop","Ноутбук бөлімі","с отделением для ноутбука"],["side","Бүйір қалта","с боковым карманом"]]};
+const FEATURES={"BT-01":["warm","grip"],"BT-02":["warm","tall"],"BT-03":["warm","grip","tall"],"JK-01":["sealed","hood"],"JK-02":["light"],"JK-03":["hood"],"FN-01":["desk"],"FN-02":["floor"],"FN-03":["desk","usb"],"BP-01":["school"],"BP-02":["side"],"BP-03":["laptop"]};
+function activeFilters(req){
+ const options=Object.hasOwn(FILTERS,req.category)?FILTERS[req.category]:[];
+ return options.filter(([key])=>Array.isArray(req.filters)&&req.filters.includes(key));
+}
 const kaspiTerms={boots:'зимние ботинки',jacket:'дождевик',fan:'вентилятор',backpack:'школьный рюкзак'};
 function kaspiSearch(request){
  const category=request.category;
  if(!Object.hasOwn(kaspiTerms,category))return null;
  const size=String(request.size??'').trim().toUpperCase();
  const accepted=category==='boots'?/^(?:2[0-9]|[34][0-9]|5[0-2])$/.test(size):category==='jacket'?/^(?:XXS|XS|S|M|L|XL|XXL|XXXL|3XL|4XL|5XL)$/.test(size):false;
- return 'https://kaspi.kz/shop/search/?text='+encodeURIComponent(kaspiTerms[category]+(accepted?' '+size:''));
+ return 'https://kaspi.kz/shop/search/?text='+encodeURIComponent([kaspiTerms[category],...(accepted?[size]:[]),...activeFilters(request).map(([, ,term])=>term)].join(' '));
 }
-const API={CONFIG,SCENARIOS,CATALOG,decide,parsePrompt,requiredSize,kaspiSearch};
+const API={CONFIG,SCENARIOS,CATALOG,decide,parsePrompt,requiredSize,kaspiSearch,FILTERS};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;
 else window.SeasonMatch=API;
 

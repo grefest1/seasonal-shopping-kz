@@ -44,3 +44,26 @@ test('Kaspi handoff sends only a controlled product keyword and a valid size',()
  assert.equal(new URL(kaspiSearch({category:'jacket',size:'m'})).searchParams.get('text'),'дождевик M');
  assert.equal(kaspiSearch({category:'unknown'}),null);
 });
+
+test('advanced attributes filter the demo and safely enrich the merchant query',()=>{
+ const a=decide({...winter,size:'39',filters:['grip']});
+ assert.deepEqual(a.matches.map(p=>p.sku),['BT-01']);
+ const b=decide({...winter,size:'39',filters:['tall']});
+ assert.equal(b.type,'none');
+ const q=new URL(kaspiSearch({...winter,size:'39',filters:['grip','not-an-attribute']})).searchParams.get('text');
+ assert.equal(q,'зимние ботинки 39 нескользящие');
+});
+test('fastest sorting and lowest-price sorting are different where both fit',()=>{
+ const r={...spring,days:4};
+ assert.equal(decide(r).matches[0].sku,'JK-02');
+ assert.equal(decide({...r,sort:'fast'}).matches[0].sku,'JK-01');
+});
+test('climate normals and Astana-local month are anchored correctly',()=>{
+ const {NORMALS,trends,monthOf}=require('./docs/climate.js');
+ assert.equal(NORMALS.length,12);
+ assert.equal(NORMALS[10].c,-5.2);
+ assert.equal(NORMALS[11].c,-12);
+ assert.equal(NORMALS[6].c,20.6);
+ assert.equal(monthOf(new Date('2027-01-31T20:00:00Z')),1);
+ assert.equal(new URL(trends('boots')).searchParams.get('geo'),'KZ');
+});

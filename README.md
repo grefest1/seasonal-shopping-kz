@@ -2,13 +2,20 @@
 
 **Can a seasonal shopping assistant ask the right question before recommending an item?**
 
-A Kazakh-language browser demo with Kazakh, Russian, and mixed-language query recognition. It explores seasonal shopping in Kazakhstan: winter footwear in Astana, a raincoat in Almaty, a fan in Shymkent, and a school backpack in Karaganda. These are illustrative scenarios, not estimates of demand. The catalog contains 12 fictional stock keeping units (SKUs), fictional prices in tenge, and fictional city-level delivery times. No catalog API, scraped listings, accounts, purchases, or weather forecasts. A user-initiated link opens the real Kaspi search with a category keyword and, where applicable, a valid size.
+A Kazakh-language browser demo with Kazakh, Russian, and mixed-language query recognition. It explores seasonal shopping in Kazakhstan: winter footwear in Astana, a raincoat in Almaty, a fan in Shymkent, and a school backpack in Karaganda. These are illustrative scenarios, not estimates of demand. The catalog contains 12 fictional stock keeping units (SKUs), fictional prices in tenge, and fictional city-level delivery times. No catalog API, scraped listings, accounts, purchases, or weather forecasts. A user-initiated link opens the real Kaspi search with a category keyword and, where applicable, a valid size and selected predefined attributes.
 
 ## Try it
 
 **[Open the live demo](https://season-match-kz.closedalbatross6.chatgpt.site)** (no download or sign-in). The entire demo interface, from scenario cards to results and sample products, is in Kazakh. The query parser still accepts selected patterns in Kazakh, Russian, and mixed-language phrases.
 
 Open `docs/index.html` in a browser. Select a scenario, edit the request, and compare calculation by lowest price with the constraint-aware assistant. A season is required context and shows an illustrative category; it does not assert live product popularity or change the eligible products within a selected category. For the Astana scenario, enter size 39 and compare the choices. Try 42 for a deliberate no-match example. Once the request is complete, use **Kaspi дүкенінен іздеу** to open Kaspi search. Check your city, current price, availability, and delivery directly in Kaspi. The demo does not pass account details, budget, or delivery constraints and never reads back search results.
+
+## Astana planning calendar and live handoffs
+
+- The twelve monthly values are Astana station **monthly mean air temperatures, 1991–2020**, from [Table 2 of the Yesil River Basin study](https://www.mdpi.com/2071-1050/15/22/15745). These are climate normals, not forecasts. Seasonal suggestions are editorial, not popularity claims.
+- The optional three-day forecast uses fixed Astana coordinates and [Open-Meteo](https://open-meteo.com/en/docs) only when requested. No personal fields are sent. [Kazhydromet’s forecast](https://www.kazhydromet.kz/weather/in_city_7_days/20/0) remains available as a link.
+- Optional attributes are enforced against the fictional catalog in addition to size, price, delivery and city. Sort matches by price or demo delivery time. Category, valid size, and predefined feature keywords are passed to Kaspi on click; the user still verifies real filters, price and availability in the store.
+- The Google Trends link opens search interest in Kazakhstan for the relevant category. The project does not fetch real demand, search volumes, Kaspi sales data or a current ranking.
 
 ## Decision rules
 
