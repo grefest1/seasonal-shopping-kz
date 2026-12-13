@@ -2,11 +2,11 @@
 
 **Can a seasonal shopping assistant ask the right question before recommending an item?**
 
-A Russian-language browser demo with Kazakh and mixed-language query examples. It explores seasonal shopping in Kazakhstan: winter footwear in Astana, a raincoat in Almaty, a fan in Shymkent, and a school backpack in Karaganda. These are illustrative scenarios, not estimates of demand. The catalog contains 12 fictional stock keeping units (SKUs), fictional prices in tenge, and fictional city-level delivery times. No real integrations, scraped listings, accounts, purchases, or weather forecasts.
+A Kazakh-language browser demo with Kazakh, Russian, and mixed-language query recognition. It explores seasonal shopping in Kazakhstan: winter footwear in Astana, a raincoat in Almaty, a fan in Shymkent, and a school backpack in Karaganda. These are illustrative scenarios, not estimates of demand. The catalog contains 12 fictional stock keeping units (SKUs), fictional prices in tenge, and fictional city-level delivery times. No real integrations, scraped listings, accounts, purchases, or weather forecasts.
 
 ## Try it
 
-**[Open the live demo](https://season-match-kz.closedalbatross6.chatgpt.site)** (no download or sign-in). The demo interface is in Russian; sample phrases include Kazakh and mixed-language queries.
+**[Open the live demo](https://season-match-kz.closedalbatross6.chatgpt.site)** (no download or sign-in). The entire demo interface, from scenario cards to results and sample products, is in Kazakh. The query parser still accepts selected patterns in Kazakh, Russian, and mixed-language phrases.
 
 Open `docs/index.html` in a browser. Select a scenario, edit the request, and compare calculation by lowest price with the constraint-aware assistant. A season is required context and shows an illustrative category; it does not assert live product popularity or change the eligible products within a selected category. For the Astana scenario, enter size 39 and compare the choices. Try 42 for a deliberate no-match example.
 

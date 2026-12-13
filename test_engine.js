@@ -12,7 +12,7 @@ test('the initial four scenarios exercise size, deadline, budget and matching',(
 test('winter keeps only the correct size, city, deadline and budget',()=>{
  const r=decide({...winter,size:'39'});
  assert.deepEqual(r.matches.map(m=>m.sku),['BT-01']);
- assert.deepEqual(r.naiveIssues,['не успевает к сроку','нет этого размера']);
+ assert.deepEqual(r.naiveIssues,['белгіленген мерзімге үлгермейді','бұл өлшем жоқ']);
 });
 test('no eligible result returns none without silently relaxing a constraint',()=>{
  const r=decide({...winter,size:'42'});
@@ -29,5 +29,7 @@ test('parser extracts known Russian, Kazakh and mixed patterns',()=>{
  assert.deepEqual(parsePrompt('Астанада қысқы етік 35 000 ₸, 2 күнде, размер 39'),{city:'astana',category:'boots',season:'winter',budget:35000,days:2,size:'39'});
  assert.equal(parsePrompt('Шымкентке желдеткіш, нужен завтра').days,1);
  assert.equal(parsePrompt('Алматы или Астана').city,'');
+ assert.equal(parsePrompt('Алматыға өлшемі M жаңбырлық, 20 000 ₸-ге дейін').size,'M');
+ assert.equal(parsePrompt('Қарағандыға күзге арналған арқасөмке').category,'backpack');
  assert.equal(parsePrompt('Алматыда дождевик, 20000 тенге, сегодня').days,0);
 });

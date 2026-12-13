@@ -1,37 +1,37 @@
 'use strict';
 (() => {
 const CONFIG={
- cities:{astana:'Астана',almaty:'Алматы',shymkent:'Шымкент',karaganda:'Караганда'},
- seasons:{winter:'Зима',spring:'Весна',summer:'Лето',autumn:'Осень'},
- categories:{boots:'Зимняя обувь',jacket:'Дождевики',fan:'Вентиляторы',backpack:'Рюкзаки'}
+ cities:{astana:'Астана',almaty:'Алматы',shymkent:'Шымкент',karaganda:'Қарағанды'},
+ seasons:{winter:'Қыс',spring:'Көктем',summer:'Жаз',autumn:'Күз'},
+ categories:{boots:'Қысқы аяқ киім',jacket:'Жаңбырлықтар',fan:'Желдеткіштер',backpack:'Арқасөмкелер'}
 };
 const SCENARIOS=[
- {id:'winter',title:'Мороз в Астане',icon:'❄',detail:'Зимняя обувь · размер меняет выбор',season:'winter',prompt:'Астанада қысқы етік, 35 000 ₸-ге дейін, 2 күнде керек',request:{city:'astana',season:'winter',category:'boots',budget:35000,days:2,size:''}},
- {id:'spring',title:'Дождь в Алматы',icon:'◒',detail:'Дождевик · важна дата доставки',season:'spring',prompt:'Дождевик M для Алматы, до 20 000 ₸',request:{city:'almaty',season:'spring',category:'jacket',budget:20000,days:'',size:'M'}},
- {id:'summer',title:'Жаркий день в Шымкенте',icon:'☼',detail:'Вентилятор · важны бюджет и срок',season:'summer',prompt:'Шымкентке желдеткіш, нужен завтра, бюджет не знаю',request:{city:'shymkent',season:'summer',category:'fan',budget:'',days:1,size:''}},
- {id:'autumn',title:'К школе в Караганде',icon:'◇',detail:'Рюкзак · сначала сравни два подхода',season:'autumn',prompt:'Караганда, күзге рюкзак до 18 000 ₸, за 3 дня',request:{city:'karaganda',season:'autumn',category:'backpack',budget:18000,days:3,size:''}}
+ {id:'winter',title:'Астанадағы аяз',icon:'❄',detail:'Қысқы аяқ киім · өлшем таңдауға әсер етеді',season:'winter',prompt:'Астанада қысқы етік, 35 000 ₸-ге дейін, 2 күнде керек',request:{city:'astana',season:'winter',category:'boots',budget:35000,days:2,size:''}},
+ {id:'spring',title:'Алматыдағы жаңбыр',icon:'◒',detail:'Жаңбырлық · жеткізу мерзімі маңызды',season:'spring',prompt:'Алматыға өлшемі M жаңбырлық, 20 000 ₸-ге дейін',request:{city:'almaty',season:'spring',category:'jacket',budget:20000,days:'',size:'M'}},
+ {id:'summer',title:'Шымкенттегі ыстық күн',icon:'☼',detail:'Желдеткіш · бюджет пен мерзім маңызды',season:'summer',prompt:'Шымкентке желдеткіш ертең керек, бюджет әлі белгісіз',request:{city:'shymkent',season:'summer',category:'fan',budget:'',days:1,size:''}},
+ {id:'autumn',title:'Қарағандыда мектепке дайындық',icon:'◇',detail:'Арқасөмке · екі тәсілді салыстырыңыз',season:'autumn',prompt:'Қарағандыға күзге арналған арқасөмке, 18 000 ₸-ге дейін, 3 күнде',request:{city:'karaganda',season:'autumn',category:'backpack',budget:18000,days:3,size:''}}
 ];
 const CATALOG=[
- ['BT-01','Утеплённые ботинки «Север»','boots',31000,['38','39','40','41'],{astana:2,almaty:4},'Утеплитель, цепкая подошва'],
- ['BT-02','Зимние ботинки «Степь»','boots',26500,['36','37','38'],{astana:3,karaganda:2},'Утеплитель, высокий верх'],
- ['BT-03','Треккинговые ботинки «Ветер»','boots',49000,['39','40','41','42'],{astana:1,almaty:2},'Тёплая подкладка'],
- ['JK-01','Дождевик «Облако»','jacket',14000,['S','M','L'],{almaty:2,astana:4},'Проклеенные швы, капюшон'],
- ['JK-02','Накидка «Мокрый день»','jacket',9500,['M','L','XL'],{almaty:4,shymkent:2},'Свободный крой, лёгкая ткань'],
- ['JK-03','Куртка «Капля»','jacket',23000,['S','M','L'],{almaty:1,karaganda:3},'Капюшон, карманы на молнии'],
- ['FN-01','Настольный вентилятор «Бриз»','fan',12500,[],{shymkent:1,almaty:3},'Компактный настольный формат'],
- ['FN-02','Напольный вентилятор «Поток»','fan',21500,[],{shymkent:2,astana:3},'Регулируемая высота'],
- ['FN-03','USB-вентилятор «Мини»','fan',6500,[],{shymkent:3,karaganda:2},'Небольшой поток для рабочего стола'],
- ['BP-01','Рюкзак «Первый звонок»','backpack',15900,[],{karaganda:2,astana:2},'18 л, отделение для тетрадей'],
- ['BP-02','Рюкзак «Маршрут»','backpack',12500,[],{karaganda:5,almaty:2},'16 л, боковой карман'],
- ['BP-03','Рюкзак «Кампус»','backpack',19900,[],{karaganda:1,shymkent:3},'23 л, отделение для ноутбука']
+ ['BT-01','«Солтүстік» жылы етігі','boots',31000,['38','39','40','41'],{astana:2,almaty:4},'Жылы астар, тайғанамайтын табан'],
+ ['BT-02','«Дала» қысқы етігі','boots',26500,['36','37','38'],{astana:3,karaganda:2},'Жылы астар, биік қоныш'],
+ ['BT-03','«Жел» жаяу серуенге арналған етігі','boots',49000,['39','40','41','42'],{astana:1,almaty:2},'Жылы астар'],
+ ['JK-01','«Бұлт» жаңбырлығы','jacket',14000,['S','M','L'],{almaty:2,astana:4},'Желімделген тігістер, күлпара'],
+ ['JK-02','«Жаңбырлы күн» жамылғысы','jacket',9500,['M','L','XL'],{almaty:4,shymkent:2},'Кең пішім, жеңіл мата'],
+ ['JK-03','«Тамшы» күртесі','jacket',23000,['S','M','L'],{almaty:1,karaganda:3},'Күлпара, сыдырмалы қалталар'],
+ ['FN-01','«Самал» үстел желдеткіші','fan',12500,[],{shymkent:1,almaty:3},'Үстелге қоятын шағын үлгі'],
+ ['FN-02','«Ағын» еден желдеткіші','fan',21500,[],{shymkent:2,astana:3},'Биіктігі реттеледі'],
+ ['FN-03','«Шағын» USB желдеткіші','fan',6500,[],{shymkent:3,karaganda:2},'Жұмыс үстеліне арналған әлсіз ауа ағыны'],
+ ['BP-01','«Алғашқы қоңырау» арқасөмкесі','backpack',15900,[],{karaganda:2,astana:2},'18 л, дәптерге арналған бөлім'],
+ ['BP-02','«Бағыт» арқасөмкесі','backpack',12500,[],{karaganda:5,almaty:2},'16 л, бүйір қалтасы бар'],
+ ['BP-03','«Кампус» арқасөмкесі','backpack',19900,[],{karaganda:1,shymkent:3},'23 л, ноутбукке арналған бөлім']
 ].map(([sku,name,category,price,sizes,delivery,detail])=>({sku,name,category,price,sizes,delivery,detail}));
 const question={
- city:'В каком городе нужен товар?',
- season:'Для какого сезона ты выбираешь?',
- category:'Что именно ты ищешь?',
- budget:'До какой суммы в тенге смотреть варианты?',
- days:'Через сколько дней товар нужен самое позднее?',
- size:'Какой размер тебе нужен?'
+ city:'Тауар қай қалаға керек?',
+ season:'Тауар қай маусымға керек?',
+ category:'Қандай тауар іздеп жүрсіз?',
+ budget:'Бюджетіңіз қанша теңгеге дейін?',
+ days:'Тауар ең көбі неше күн ішінде керек?',
+ size:'Сізге қандай өлшем керек?'
 };
 const requiredSize=c=>c==='boots'||c==='jacket';
 const numeric=x=>typeof x==='number'||typeof x==='string'&&x.trim()!=='';
@@ -46,10 +46,10 @@ function decide(input){
  });
  const naive=CATALOG.filter(p=>p.category===r.category).sort((a,b)=>a.price-b.price||a.sku.localeCompare(b.sku))[0]||null;
  const explain=p=>[
-  ...(validNum(r.budget,1,10000000)&&p.price>Number(r.budget)?['дороже бюджета']:[]),
-  ...(r.city&&p.delivery[r.city]===undefined?['нет демонстрационной доставки в этот город']:[]),
-  ...(validNum(r.days,0,365)&&p.delivery[r.city]!==undefined&&p.delivery[r.city]>Number(r.days)?['не успевает к сроку']:[]),
-  ...(r.size&&p.sizes.length&&!p.sizes.includes(r.size)?['нет этого размера']:[])
+  ...(validNum(r.budget,1,10000000)&&p.price>Number(r.budget)?['бағасы бюджеттен жоғары']:[]),
+  ...(r.city&&p.delivery[r.city]===undefined?['үлгіде бұл қалаға жеткізу қарастырылмаған']:[]),
+  ...(validNum(r.days,0,365)&&p.delivery[r.city]!==undefined&&p.delivery[r.city]>Number(r.days)?['белгіленген мерзімге үлгермейді']:[]),
+  ...(r.size&&p.sizes.length&&!p.sizes.includes(r.size)?['бұл өлшем жоқ']:[])
  ];
  if(missing.length)return {type:'ask',field:missing[0],question:question[missing[0]],missing,naive,naiveIssues:naive?explain(naive):[]};
  const candidates=CATALOG.filter(p=>p.category===r.category);
@@ -65,7 +65,7 @@ function parsePrompt(text){
  const season=pick({winter:/қыс|зим|winter/,spring:/көктем|весн|spring/,summer:/жаз|летн|лето|жар|summer/,autumn:/күз|осен|школ|autumn|back.to.school/});
  const money=t.match(/(\d[\d\s\u00a0]*)\s*(₸|тнг|теңге|тенге|kzt)/);
  const elapsed=t.match(/(\d{1,3})\s*(?:дн|день|дейін.{0,8}күн|күн|days?)/);
- const msize=t.match(/(?:размер|өлшем|size)\s*[:=-]?\s*(\d{2}|xs|s|m|l|xl|xxl)(?=\s|$|[,.!])/i);
+ const msize=t.match(/(?:размер|өлшемі?|size)\s*[:=-]?\s*(\d{2}|xs|s|m|l|xl|xxl)(?=\s|$|[,.!])/i);
  return {city:city.length===1?city[0]:'',category:category.length===1?category[0]:'',season:season.length===1?season[0]:'',budget:money?Number(money[1].replace(/\s/g,'')):'',days:elapsed?Number(elapsed[1]):/(?:завтра|ертең|tomorrow)/.test(t)?1:/(?:сегодня|бүгін|today)/.test(t)?0:'',size:msize?msize[1].toUpperCase():''};
 }
 const API={CONFIG,SCENARIOS,CATALOG,decide,parsePrompt,requiredSize};
