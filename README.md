@@ -10,11 +10,15 @@ A Kazakh-language browser demo with Kazakh, Russian, and mixed-language query re
 
 Open `docs/index.html` in a browser. Select a scenario, edit the request, and compare calculation by lowest price with the constraint-aware assistant. A season is required context and shows an illustrative category; it does not assert live product popularity or change the eligible products within a selected category. For the Astana scenario, enter size 39 and compare the choices. Try 42 for a deliberate no-match example. Once the request is complete, use **Kaspi дүкенінен іздеу** to open Kaspi search. Check your city, current price, availability, and delivery directly in Kaspi. The demo does not pass account details, budget, or delivery constraints and never reads back search results.
 
+## Four-season outfit guide
+
+Eight illustrated example looks cover women's and men's clothes for the four seasons. Notes cover base layers, warm outerwear, rain protection, leggings and snow gaiters. The original vector drawings and outfit suggestions are editorial, not medical or weather forecasts. Each look links to a relevant Pinterest search; there are no scraped boards, images or popularity claims. When applicable a look can fill the season, category and clothing section in the shopping form. Women's and men's selection each include unisex products; selecting unisex shows only unisex items. The selection describes the product line, not the user's gender.
+
 ## Astana planning calendar and live handoffs
 
 - The twelve monthly values are Astana station **monthly mean air temperatures, 1991–2020**, from [Table 2 of the Yesil River Basin study](https://www.mdpi.com/2071-1050/15/22/15745). These are climate normals, not forecasts. Seasonal suggestions are editorial, not popularity claims.
 - The optional three-day forecast uses fixed Astana coordinates and [Open-Meteo](https://open-meteo.com/en/docs) only when requested. No personal fields are sent. [Kazhydromet’s forecast](https://www.kazhydromet.kz/weather/in_city_7_days/20/0) remains available as a link.
-- Optional attributes are enforced against the fictional catalog in addition to size, price, delivery and city. Sort matches by price or demo delivery time. Category, valid size, and predefined feature keywords are passed to Kaspi on click; the user still verifies real filters, price and availability in the store.
+- Optional attributes are enforced against the fictional catalog in addition to size, price, delivery and city. Sort matches by price or demo delivery time. Category, clothing section, valid size, and predefined feature keywords are passed to Kaspi on click; the user still verifies real filters, price and availability in the store.
 - The Google Trends link opens search interest in Kazakhstan for the relevant category. The project does not fetch real demand, search volumes, Kaspi sales data or a current ranking.
 
 ## Decision rules

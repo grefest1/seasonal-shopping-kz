@@ -67,3 +67,17 @@ test('climate normals and Astana-local month are anchored correctly',()=>{
  assert.equal(monthOf(new Date('2027-01-31T20:00:00Z')),1);
  assert.equal(new URL(trends('boots')).searchParams.get('geo'),'KZ');
 });
+
+test('apparel department changes eligible products and controlled Kaspi search',()=>{
+ const autumnBoots={...winter,days:5,budget:60000,size:'39'};
+ assert.deepEqual(decide({...autumnBoots,cut:'women'}).matches.map(p=>p.sku),['BT-01']);
+ assert.deepEqual(decide({...autumnBoots,cut:'men'}).matches.map(p=>p.sku),['BT-01','BT-03']);
+ assert.equal(new URL(kaspiSearch({...autumnBoots,cut:'women',filters:['grip']})).searchParams.get('text'),'зимние ботинки женские 39 нескользящие');
+ assert.equal(new URL(kaspiSearch({...summer,cut:'women'})).searchParams.get('text'),'вентилятор');
+});
+test('four outfit seasons have two looks and controlled Pinterest links',()=>{
+ const {LOOKS,pinterest}=require('./docs/lookbook.js');
+ assert.equal(Object.keys(LOOKS).length,4);
+ for(const [k,v] of Object.entries(LOOKS)){assert.equal(v.women.length,3);assert.equal(v.men.length,3);assert.equal(new URL(pinterest(k,'women')).hostname,'www.pinterest.com');}
+ assert.equal(pinterest('unknown','women'),null);
+});
