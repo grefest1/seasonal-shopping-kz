@@ -1,0 +1,33 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {SCENARIOS,decide,parsePrompt}=require('./docs/engine.js');
+const [winter,spring,summer,autumn]=SCENARIOS.map(s=>s.request);
+test('the initial four scenarios exercise size, deadline, budget and matching',()=>{
+ assert.equal(decide(winter).field,'size');
+ assert.equal(decide(spring).field,'days');
+ assert.equal(decide(summer).field,'budget');
+ assert.equal(decide(autumn).type,'recommend');
+});
+test('winter keeps only the correct size, city, deadline and budget',()=>{
+ const r=decide({...winter,size:'39'});
+ assert.deepEqual(r.matches.map(m=>m.sku),['BT-01']);
+ assert.deepEqual(r.naiveIssues,['не успевает к сроку','нет этого размера']);
+});
+test('no eligible result returns none without silently relaxing a constraint',()=>{
+ const r=decide({...winter,size:'42'});
+ assert.equal(r.type,'none'); assert.equal(r.matches.length,0); assert.equal(r.rejected.length,3);
+});
+test('same-day delivery is valid input; blank, negative and decimal are not',()=>{
+ assert.equal(decide({...autumn,days:0}).type,'none');
+ for(const days of ['',-1,1.5,'   '])assert.equal(decide({...autumn,days}).field,'days');
+});
+test('season, category, and city are required and invalid selectors do not throw',()=>{
+ for(const field of ['city','season','category'])assert.equal(decide({...autumn,[field]:'unknown'}).field,field);
+});
+test('parser extracts known Russian, Kazakh and mixed patterns',()=>{
+ assert.deepEqual(parsePrompt('Астанада қысқы етік 35 000 ₸, 2 күнде, размер 39'),{city:'astana',category:'boots',season:'winter',budget:35000,days:2,size:'39'});
+ assert.equal(parsePrompt('Шымкентке желдеткіш, нужен завтра').days,1);
+ assert.equal(parsePrompt('Алматы или Астана').city,'');
+ assert.equal(parsePrompt('Алматыда дождевик, 20000 тенге, сегодня').days,0);
+});
